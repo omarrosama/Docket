@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "express",
+  "regions": ["fra1"],
+  "buildCommand": "npm --prefix frontend ci && npm --prefix frontend run build && node scripts/prepare-public.js",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/index.html",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/s/:token",
+      "destination": "/index.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/recurrence",
+      "schedule": "5 0 * * *"
+    }
+  ]
+}
